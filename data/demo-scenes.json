@@ -1,0 +1,32 @@
+{
+  "dinnerId": "demo-eve",
+  "fixture": "christmas-eve",
+  "note": "Local simulation: these inputs stand in for chat messages and the native wake. The host's choices are made on the host page.",
+  "scenes": [
+    { "at": "19:10", "title": "Chat pasted, plan drafted", "steps": [{ "draft": true }], "waitForHost": true },
+    { "at": "19:10", "title": "First cards", "steps": [{ "wake": true }] },
+    { "at": "19:15", "title": "Jo is 20 minutes late", "steps": [
+      { "message": "Jo: Running 20 minutes late, sorry!", "facts": [{ "kind": "delay", "person": "jo", "minutes": 20, "reportedBy": "Jo" }] },
+      { "wake": true }
+    ] },
+    { "at": "19:16", "title": "Sam is 20 minutes late with the tart", "steps": [
+      { "message": "Sam: Stuck in traffic, 20 minutes late. Tart's with me.", "facts": [{ "kind": "delay", "person": "sam", "minutes": 20, "reportedBy": "Sam" }] },
+      { "wake": true }
+    ] },
+    { "at": "19:25", "title": "Rolls go in", "steps": [
+      { "wake": true },
+      { "message": "Bea: Rolls are in.", "facts": [{ "kind": "started", "task": "rolls", "at": "19:25", "reportedBy": "Bea" }] }
+    ] },
+    { "at": "19:30", "title": "Table reminder", "steps": [{ "wake": true }] },
+    { "at": "19:32", "title": "Rolls need ten more minutes", "steps": [
+      { "message": "Bea: Rolls need another 10 minutes.", "facts": [{ "kind": "extended", "task": "rolls", "minutes": 10, "reportedBy": "Bea" }] },
+      { "wake": true }
+    ] },
+    { "at": "19:41", "title": "Deadline for the sauce passes", "steps": [{ "wake": true }] },
+    { "at": "19:41", "title": "Bea: sauce not started", "steps": [
+      { "message": "Bea: Haven't started the sauce yet.", "facts": [{ "kind": "not_started", "task": "sauce", "reportedBy": "Bea" }] },
+      { "wake": true }
+    ], "waitForHost": true },
+    { "at": "19:42", "title": "Cards after the host's choice", "steps": [{ "wake": true }] }
+  ]
+}

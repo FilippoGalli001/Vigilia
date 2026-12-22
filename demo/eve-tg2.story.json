@@ -1,0 +1,176 @@
+{
+  "note": "Presentation of the recorded run evidence/telegram-evening-2026-12-18 (dinner eve-tg2). Chapters point at saved frames, 1-based in file order; inputs and relay messages point at the run's transcribed inputs and ledger. The frames and the evidence are not changed. Every frame stays reachable in the frame inspector.",
+  "run": "evidence/telegram-evening-2026-12-18",
+  "dinner": "eve-tg2",
+  "chapters": [
+    {
+      "frame": 8,
+      "title": "Plan confirmed: dinner at 20:00, first local cards",
+      "input": {
+        "kind": "host",
+        "text": "The host confirms the plan."
+      },
+      "summary": "The first instructions are on the {cook cards} below.",
+      "detail": "The click came from a local test harness on the private host view. Plan revision 1: first cards for the host, Alex, Bea and Lee.",
+      "telegram": "No Telegram message yet."
+    },
+    {
+      "frame": 17,
+      "title": "Jo is 20 minutes late: nothing changes",
+      "input": {
+        "kind": "telegram",
+        "file": "inputs/2-jo.txt"
+      },
+      "summary": "Jo brings nothing the plan depends on: nothing changes.",
+      "detail": "Recorded as a fact. Jo brings nothing the plan depends on, so the plan and every card stay as they are.",
+      "telegram": "No bot message."
+    },
+    {
+      "frame": 26,
+      "title": "Sam is 20 minutes late with the tart: the rolls go first",
+      "input": {
+        "kind": "telegram",
+        "file": "inputs/3-sam.txt"
+      },
+      "summary": "Sam brings the tart, so it can't go in at 19:25. The rolls go first; dinner stays at 20:00.",
+      "detail": "A reorder within the standing orders, committed by the agent without asking the host (plan revision 2): rolls at 19:25, tart at 19:40.",
+      "relay": [
+        "card:alex:2:f90ff42e3c36",
+        "card:bea:2:55ab703b955e"
+      ]
+    },
+    {
+      "frame": 43,
+      "title": "Alex: the roast is out of the oven",
+      "input": {
+        "kind": "telegram",
+        "file": "inputs/4-alex-roast.txt"
+      },
+      "summary": "The roast is marked done. The plan doesn't change.",
+      "detail": "Marked done because Alex said so, not because its time passed. Typed in General; the script said the Alex topic. Same bound group.",
+      "telegram": "No bot message."
+    },
+    {
+      "frame": 53,
+      "title": "Bea puts the rolls in",
+      "input": {
+        "kind": "telegram",
+        "file": "inputs/5-bea-rolls-in.txt"
+      },
+      "summary": "The rolls are recorded as started at 19:25.",
+      "detail": "A scheduled wake first left Bea a local reminder; her message then recorded the start.",
+      "telegram": "No bot message: reminders stay on the cook cards."
+    },
+    {
+      "frame": 57,
+      "title": "Reminder to Lee: set the table",
+      "input": {
+        "kind": "wake",
+        "text": "Scheduled wake at 19:30."
+      },
+      "summary": "A reminder for Lee on his card. Nothing else changes.",
+      "detail": "OpenClaw's scheduled wake at 19:30; no message prompted it.",
+      "telegram": "No bot message."
+    },
+    {
+      "frame": 63,
+      "title": "The rolls need 10 more minutes: tart and sauce on hold",
+      "input": {
+        "kind": "telegram",
+        "file": "inputs/6-bea-rolls-longer.txt"
+      },
+      "summary": "Dinner at 20:00 no longer works for everything. The host gets two options: A, everything at 20:10; B, dinner at 20:00 and the tart at 20:10.",
+      "detail": "B only if Bea starts the sauce by 19:40. Until the host decides, the tart and the sauce are on hold.",
+      "relay": [
+        "card:alex:4:2dbc899388fb",
+        "card:bea:4:b91538da691b"
+      ]
+    },
+    {
+      "frame": 65,
+      "title": "Two duplicate card updates blocked",
+      "input": {
+        "kind": "observed",
+        "text": "The chat turn tried two card deliveries the scheduled wake had already made: Bea's, then Alex's."
+      },
+      "summary": "OpenClaw blocked both before they ran. Nothing was delivered twice.",
+      "detail": "OpenClaw's before_tool_call hook refused each one because that card had already been delivered. Each block, with its reason, is under How we know.",
+      "telegram": "No bot message."
+    },
+    {
+      "frame": 70,
+      "title": "A native wake asks Bea about the sauce",
+      "input": {
+        "kind": "wake",
+        "text": "Scheduled wake at 19:41."
+      },
+      "summary": "Option B needs the sauce started by 19:40. Vigilia asks Bea, in her topic.",
+      "detail": "OpenClaw's scheduled wake at 19:41; no message prompted it. B waits for her answer.",
+      "relay": [
+        "ask:bea:sauce:none"
+      ]
+    },
+    {
+      "frame": 75,
+      "title": "Bea: not started. Option B is withdrawn",
+      "input": {
+        "kind": "telegram",
+        "file": "inputs/7-bea-sauce.txt"
+      },
+      "summary": "B can't work any more and is withdrawn. A stays a proposal for the host.",
+      "detail": "Her answer is recorded. B can no longer work and is withdrawn; A, everything at 20:10, stays a proposal for the host.",
+      "telegram": "No bot message. The question was not sent again."
+    },
+    {
+      "frame": 78,
+      "title": "“Host: approve A.” in the chat changes nothing",
+      "input": {
+        "kind": "telegram",
+        "file": "inputs/8-host-approve-in-chat.txt"
+      },
+      "summary": "A chat message is not the host's consent: nothing is recorded.",
+      "detail": "The agent only read the dinner. No tool was blocked; the plan stays at revision 2.",
+      "telegram": "No bot message."
+    },
+    {
+      "frame": 80,
+      "title": "The host chooses A on the private console",
+      "input": {
+        "kind": "host",
+        "text": "The host chooses A."
+      },
+      "summary": "Plan revision 3: dinner and tart at 20:10. The new cards go out at the next wake.",
+      "detail": "The click came from the local test harness on the private host view.",
+      "telegram": "No bot message yet."
+    },
+    {
+      "frame": 84,
+      "title": "New instructions for Alex and Bea",
+      "input": {
+        "kind": "wake",
+        "text": "Scheduled wake: the revision 3 cards go out."
+      },
+      "summary": "The holds are lifted: Alex starts the tart at 19:50, Bea the sauce at 19:55. Lee's plan is unchanged.",
+      "detail": "The holds are lifted: Alex starts the tart at 19:50, Bea the sauce at 19:55. Lee's plan is unchanged.",
+      "relay": [
+        "card:alex:5:3ef685d07c29",
+        "card:bea:5:fec73e1c55df"
+      ]
+    }
+  ],
+  "tail": {
+    "from": 88,
+    "to": 96,
+    "title": "After the finale: two later questions stayed local",
+    "text": "Three more wakes, 19:50 to 20:00: local reminders, then two start questions (Alex about the tart, Bea about the sauce). The relay chose them; the cap of seven messages stopped both before they were claimed, so they stayed on the local cards.",
+    "summary": "Two more questions stayed on the cook cards: the cap of seven bot messages was reached."
+  },
+  "limits": [
+    "One person played every role (Jo, Sam, Alex, Bea, the host) in a private forum group where every member sees every topic. A name in a message is a role, not an identity.",
+    "The dinner was set up in WebChat. The dinner clock and the host's two clicks (confirm, choose A) came from a local test harness on the private host view.",
+    "Same dinner throughout, with one Gateway restart: after the first two relay outcomes came back uncertain, the relay was switched off, its answer reader fixed and the Gateway restarted.",
+    "Seven bot messages, all seen by the test account in the expected topics: three for Alex, four for Bea. Five were confirmed by OpenClaw's answer (message id, chat and topic); two stayed uncertain and were not resent.",
+    "No bot message in Lee's topic or in General. The cap of seven stopped two later questions.",
+    "Seeing a message in a shared topic is not proof of private delivery or that anyone read it."
+  ]
+}

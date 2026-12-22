@@ -1,0 +1,227 @@
+/* Vigilia static demo: the frame around the dashboard. Same palette, type and
+   rules as web/style.css; only the shell, the transcript and the delay
+   simulation are new, and the dashboard is trimmed to one clock and one title.
+   No inline styles (the page's CSP forbids them). */
+
+body{background:var(--bg)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:8px;z-index:20}
+.skip:focus{left:12px}
+a{color:var(--green)}
+a:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #db7021;outline-offset:2px;border-radius:3px}
+[tabindex="-1"]:focus:not(:focus-visible){outline:none}
+code{font:12.5px var(--mono);background:#eceadf;padding:1px 4px;border-radius:4px}
+
+/* ---------------------------------------------------------------- shell */
+.d-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:20px;justify-content:space-between;
+  max-width:1440px;margin:0 auto;padding:12px 22px;background:var(--ink);color:var(--paper)}
+.d-brand{display:flex;align-items:baseline;gap:14px;min-width:0;flex:1 1 auto}
+.d-mark{font:italic 400 26px/1 var(--serif);white-space:nowrap}
+.d-mark:before{content:'✳';color:#e8875f;margin-right:7px;font-style:normal}
+.d-pitch{font-size:13.5px;color:#cfd8cf;min-width:0}
+.d-tabs{display:flex;gap:4px;background:#0e2924;border-radius:999px;padding:4px;flex:none}
+.d-tabs [role=tab]{border:0;border-radius:999px;padding:8px 16px;color:#dfe6de;font-weight:600;font-size:14px;min-height:40px;white-space:nowrap}
+.d-tabs [role=tab]:hover{background:#22524a;color:#fff}
+.d-tabs [role=tab][aria-selected=true]{background:var(--paper);color:var(--ink)}
+.d-tabs [role=tab]:focus-visible{outline:3px solid #f0a35e;outline-offset:2px}
+
+main{display:block}
+.d-panel{max-width:1440px;margin:0 auto;background:var(--paper);border-inline:1px solid var(--rule)}
+.d-panel:focus{outline:none}
+.d-intro{padding:16px 22px 2px}
+.d-label{margin:0 0 6px}
+.d-pill{display:inline-block;font:600 11.5px/1.5 var(--mono);letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:var(--ink);color:var(--paper)}
+.d-pill.sim{background:transparent;color:var(--ink);border:1.5px dashed var(--ink)}
+.dl-q{font:400 clamp(26px,3vw,36px)/1.12 var(--serif);margin:4px 0 8px;letter-spacing:-.01em}
+.dl-q.run-q{font-size:clamp(22px,2.2vw,28px);margin:2px 0 4px}
+.d-lede{margin:0 0 6px;font-size:15.5px;max-width:78ch}
+#runPanel .d-lede{font-size:15px;max-width:none}
+.d-jump{white-space:nowrap;margin-left:4px}
+#cooks,#recording,#limits{scroll-margin-top:84px}
+
+/* ---------------------------------------------------------------- the dashboard, trimmed */
+.d-panel .app{min-height:0;border:0;max-width:none;padding-top:4px}
+/* One title (above), one dinner clock (the chapter line): the dashboard's own top row repeats both. */
+.d-panel .app>.top{display:none}
+.d-panel .recording{margin:8px 0 2px;padding:9px 14px 10px}
+.d-panel .frames{margin-top:12px}
+.frame-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#rpNote:empty,#decResult:empty{display:none}
+.rp-now .tag{font-size:11px}
+
+/* Chapters: number and time; the current title is written once, above. */
+.d-panel .chapters{gap:5px;margin-top:8px}
+.ch-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;min-height:32px;font-size:12.5px;white-space:nowrap}
+.ch-pill b{font:600 12.5px var(--mono)}
+.ch-pill .ch-time{color:var(--dim)}
+.chapters .ch-pill[aria-current] .ch-time{color:#cfd8cf}
+.chapters .ch-pill:focus-visible{outline:3px solid #db7021;outline-offset:2px}
+
+/* Transcript beside the timeline, above the host decision; first on a phone. */
+.side-col{grid-area:dec;display:flex;flex-direction:column;gap:14px;min-width:0}
+.side-col .decision{grid-area:auto}
+.transcript{border-left:1px solid var(--rule);padding-left:18px;min-width:0}
+.transcript .panel-head .note{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.8px}
+.transcript.between #trBody{opacity:.78}
+.tr-step{border-left:3px solid var(--rule);padding:1px 0 1px 11px;margin:0 0 9px}
+.tr-in{border-color:#7d8c84}
+.tr-do{border-color:var(--green)}
+.tr-out{border-color:#e8c271}
+.tr-k{font:600 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.8px;color:var(--dim);margin-bottom:3px}
+.tr-text{margin:0;font-size:14px;line-height:1.4}
+.tr-sum{font-size:14.5px}
+.tr-bubble{margin:0;font-size:14px;line-height:1.4;background:#f1efe4;border:1px solid var(--rule);border-radius:10px 10px 10px 3px;padding:5px 9px;width:fit-content;max-width:100%}
+.tr-bubble.bot{background:#eaf2ea;border-color:#c9dccb;border-radius:10px 10px 3px 10px}
+.tr-console{border:1px dashed #9fae9f;background:#f6f5ec;border-radius:6px;padding:4px 8px;width:fit-content}
+.tr-link{font-weight:600}
+.tr-msgs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tr-to{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;font-weight:600;font-size:13px;margin-bottom:3px}
+.tr-status{font:600 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.4px;padding:0 7px;border-radius:99px;white-space:nowrap}
+.tr-status.accepted{color:var(--green);background:var(--soft)}
+.tr-status.uncertain{color:var(--amber);background:var(--amber-bg)}
+.tr-more{margin:2px 0 0 14px;font-size:13px}
+.tr-more summary{cursor:pointer;color:var(--green);font-weight:600;font-size:13px;width:fit-content}
+.tr-more ul{margin:6px 0 0;padding-left:18px;color:var(--ink)}
+.tr-more li{margin:3px 0}
+.tr-more pre{white-space:pre-wrap;font:12px/1.45 var(--mono);background:#f1efe4;border:1px solid var(--rule);border-radius:6px;padding:8px;max-height:260px;overflow:auto;margin:4px 0 0}
+
+/* Cooks: a way back to the story. */
+.people-head .d-back{margin-left:auto;font-size:13px;font-weight:600}
+
+/* Legend: color names the task; state is told by shape and words. */
+.legend .k-tasks{width:26px;background:linear-gradient(90deg,#9e412b 0 25%,#e8c271 25% 50%,#2f6f5e 50% 75%,#a9bfc9 75%)}
+.legend .k-moved{border:2px solid var(--ink);box-sizing:border-box}
+.d-panel .legend .k-under{background:#cfd1c3}
+
+.d-limits{margin:0;padding:12px 22px 18px;border-top:1px solid var(--rule)}
+.d-limits summary{cursor:pointer;font:400 18px/1.3 var(--serif);width:fit-content}
+.d-limits ul{margin:8px 0 6px;padding-left:20px;max-width:90ch}
+.d-limits li{margin:4px 0}
+.d-foot{max-width:1440px;margin:0 auto;padding:12px 22px 22px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font-size:12.5px;color:var(--dim)}
+
+/* ---------------------------------------------------------------- try a delay */
+.dl{padding-bottom:8px}
+.dl .panel{border:1px solid var(--rule);border-radius:10px;padding:12px 16px;background:#fffef9}
+.dl-control{margin:8px 22px 12px}
+.dl-read{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px}
+.dl-now{font:400 34px/1.1 var(--serif);min-width:4ch}
+.dl-arrive{font-size:14.5px}
+/* Room under the reading for the thumb and its focus ring. */
+.dl-slide{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:start;gap:10px;margin-top:14px}
+.dl-slide button{min-width:44px;min-height:44px;font-weight:600}
+.dl-track{min-width:0;display:flex;flex-direction:column;gap:6px;padding-top:6px}
+.dl-track input[type=range]{width:100%;margin:0;height:32px;accent-color:var(--green);cursor:pointer}
+.dl-track input[type=range]:focus-visible{outline:3px solid #db7021;outline-offset:3px;border-radius:6px}
+.dl-bands{display:flex;gap:3px}
+.dl-band{flex-basis:0;min-width:0;display:flex;flex-direction:column;padding:3px 6px;border-radius:5px;font:600 12px/1.25 var(--sans)}
+.dl-band b{font:600 11px/1.3 var(--mono)}
+.dl-band.none{background:var(--soft);color:var(--green)}
+.dl-band.reorder{background:#f3e3b8;color:#6c4a08}
+.dl-band.host{background:#f3d6cc;color:var(--terra)}
+
+.dl-verdict{margin:0 22px 12px;border-left:6px solid var(--green)!important}
+.dl-verdict[data-effect=reorder]{border-left-color:#c99a2e!important}
+.dl-verdict[data-effect=host]{border-left-color:var(--terra)!important}
+.dl-effect{margin:0;color:var(--dim)}
+.dl-head{font:400 clamp(22px,2.4vw,30px)/1.15 var(--serif);margin:2px 0 4px}
+.dl-detail{margin:0;max-width:85ch}
+.dl-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.dl-options:empty{display:none}
+.dl-opt{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;text-align:left;padding:10px 12px;border-radius:10px;border:1.5px solid var(--rule);background:var(--paper)}
+.dl-opt .letter{grid-row:span 3;font:400 28px/1 var(--serif);color:var(--terra);align-self:start}
+.dl-opt .o-title{font-weight:600}
+.dl-opt .o-meta{font-size:12.5px;color:var(--dim)}
+.dl-opt .o-state{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.6px;color:var(--green)}
+.dl-opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fffef9}
+
+.dl-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:12px;margin:0 22px}
+.dl-grid>*{min-width:0}
+/* The chart: axis, lanes and markers share one origin (the left edge of the scale, after --lab). */
+.dl-tl{position:relative;padding:26px 0 64px;--lab:64px}
+.dl-axis{position:relative;height:18px;margin-left:var(--lab);border-bottom:1px solid var(--rule)}
+.dl-axis span{position:absolute;transform:translateX(-50%);font:11px var(--mono);color:var(--dim);top:0;white-space:nowrap}
+.dl-axis span.first{transform:none}
+.dl-axis span.last{transform:translateX(-100%)}
+.dl-lane{position:relative;z-index:1;display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:stretch;border-bottom:1px solid #ecebe1}
+.dl-lane-label{font-weight:600;font-size:13px;padding:8px 6px 0 0}
+.dl-rows{position:relative;display:flex;flex-direction:column;gap:3px;padding:5px 0}
+.dl-lrow{position:relative;height:38px}
+.dl-lrow.before{height:18px}
+/* Bars are opaque and above the marker lines: a line never runs through a word. */
+.dl-bar{position:absolute;top:0;bottom:0;border-radius:6px;padding:2px 6px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid #fbf9f1;transition:left var(--move),width var(--move)}
+.dl-bar .b-label{font-weight:600;font-size:12.5px;line-height:1.15;white-space:nowrap;overflow:hidden}
+.dl-bar .b-time{font-size:11.5px;line-height:1.2;white-space:nowrap;overflow:hidden}
+.dl-bar.c0{background:#cfd1c3}.dl-bar.c1{background:#9e412b;color:#fff}.dl-bar.c2{background:#e8c271}.dl-bar.c3{background:#2f6f5e;color:#fff}.dl-bar.c4{background:#a9bfc9}
+.dl-bar.moved{box-shadow:0 0 0 2px var(--ink)}
+/* Started before the chart's first minute: square, fading edge, true times in the label. */
+.dl-bar.earlier{border-top-left-radius:0;border-bottom-left-radius:0;border-left:0;background-image:linear-gradient(90deg,#fffef9cc,#fffef900 14px)}
+.dl-bar.ghost{background:#fffef9!important;color:var(--dim)!important;border:1.5px dashed #7d8c84;padding:0 5px;flex-direction:row;align-items:center}
+.dl-bar.ghost.earlier{border-left:0;background-image:none}
+.dl-bar.ghost .b-time{font-size:10.5px}
+.dl-marks{position:absolute;z-index:0;left:var(--lab);right:0;top:26px;bottom:64px;pointer-events:none}
+.dl-mark{position:absolute;top:18px;bottom:0;border-left:2px dashed var(--terra)}
+.dl-mark span{position:absolute;bottom:-38px;left:-2px;white-space:nowrap;font:600 11px/16px var(--sans);color:var(--terra);background:#fffef9;padding:0 4px 0 3px;border-left:2px solid currentColor}
+.dl-mark.right span{left:auto;right:0;border-left:0;border-right:2px solid currentColor;padding:0 3px 0 4px}
+.dl-mark.now{border-left:2px solid var(--green)}
+.dl-mark.now span{top:-46px;bottom:auto;left:0;transform:translateX(-50%);color:#fff;background:var(--green);border:0;border-radius:99px;padding:1px 6px;font-family:var(--mono)}
+.dl-mark.now.left span{left:-2px;transform:none}
+.dl-mark.now.right span{left:auto;right:0;transform:none}
+.dl-mark.arrive{border-left:2px dotted var(--amber)}
+.dl-mark.arrive span{bottom:-20px;color:var(--amber)}
+.dl-mark.course.later span{bottom:-56px}
+.dl-note{margin:4px 0 0;font-size:13px;color:var(--dim)}
+
+.dl-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.dl-table th,.dl-table td{text-align:left;padding:6px 6px;border-bottom:1px solid #ecebe1;vertical-align:top}
+.dl-table thead th{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.6px;color:var(--dim)}
+.dl-table tr.changed th,.dl-table tr.changed td{background:#fbf1d8}
+.dl-table td:last-child{white-space:nowrap}
+.dl-who{margin:10px 0 0;font-size:13.5px}
+.dl .d-limits{margin-top:14px}
+
+/* ---------------------------------------------------------------- touch */
+/* A tapped button keeps :hover on touch screens; it must not look chosen. */
+@media (hover:none){
+  .dl-opt:hover:not(.on){background:var(--paper);border-color:var(--rule)}
+  .dl-slide button:hover:not(:disabled),#rpRestart:hover:not(:disabled),#rpPrev:hover:not(:disabled),#rpNext:hover:not(:disabled),#tailBtn:hover:not(:disabled){background:transparent;border-color:#9fae9f}
+  .chapters .ch-pill:hover:not([aria-current]){background:transparent;border-color:#9fae9f}
+}
+
+/* ---------------------------------------------------------------- sizes */
+@media (max-width:1100px){
+  .dl-grid{grid-template-columns:minmax(0,1fr)}
+  .d-pitch{display:none}
+}
+@media (max-width:760px){
+  .d-top{padding:9px 12px;gap:10px}
+  .d-mark{font-size:22px}
+  .d-tabs{padding:3px}
+  .d-tabs [role=tab]{padding:8px 11px;font-size:13.5px}
+  #cooks,#recording,#limits{scroll-margin-top:72px}
+  .d-intro{padding:12px 12px 0}
+  #runPanel .d-lede{font-size:14.5px}
+  .d-panel .app{padding-inline:12px}
+  /* Thirteen chapters in two rows of seven, numbers only; the time is in each button's name. */
+  .d-panel .chapters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;padding-bottom:0}
+  .ch-pill{justify-content:center;min-height:40px;width:100%;padding:4px 0}
+  .ch-pill .ch-time{display:none}
+  .transcript{border-left:0;padding-left:0;border-bottom:1px solid var(--rule);padding-bottom:6px}
+  .people-head .d-back{margin-left:0}
+  .dl-control,.dl-verdict,.dl-grid{margin-inline:12px}
+  .dl .panel{padding:12px}
+  .d-limits{padding-inline:12px}
+  .dl-slide{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"track track track" "minus plus reset"}
+  .dl-track{grid-area:track}
+  .dl-minus{grid-area:minus}.dl-plus{grid-area:plus}.dl-reset{grid-area:reset}
+  .dl-band{padding:3px 4px;font-size:11.5px}
+  .dl-band b{font-size:10.5px}
+  /* Narrow chart: lane names above their lanes, the scale gets the full width. */
+  .dl-tl{--lab:0px}
+  .dl-lane{grid-template-columns:minmax(0,1fr)}
+  .dl-lane-label{justify-self:start;position:relative;z-index:1;background:#fffef9;padding:6px 6px 0 0;font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.6px;color:var(--dim)}
+  .dl-bar{padding:2px 4px}
+  .dl-bar .b-label{font-size:11.5px}
+  .dl-bar .b-time{font-size:10.5px}
+  .dl-table{font-size:12.5px}
+  .dl-table th,.dl-table td{padding:5px 3px}
+}
+@media (prefers-reduced-motion:reduce){.dl-bar{transition:none}}

@@ -1,0 +1,115 @@
+{
+  "id": "vigilia",
+  "name": "Vigilia",
+  "description": "Keeps a shared dinner on schedule and updates only the cooks whose plans change.",
+  "version": "0.1.0",
+  "categories": [
+    "scheduling"
+  ],
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "tools": [
+      "draft_dinner",
+      "read_dinner",
+      "preview_change",
+      "commit_change",
+      "due_actions",
+      "deliver_cue"
+    ]
+  },
+  "skills": [
+    "./skills"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "dataDir": {
+        "type": "string",
+        "description": "Absolute directory for dinner state, local task cards and the board."
+      },
+      "relay": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Optional, private. Posts to a cook's Telegram forum topic when that cook's planned task moves, is put on hold or comes off hold, and delivers status questions there. Off unless enabled for one dinner.",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "dinnerId": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "telegram"
+            ]
+          },
+          "account": {
+            "type": "string"
+          },
+          "chatId": {
+            "type": "string",
+            "description": "Private test group id (-100…)."
+          },
+          "topics": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Cook id to forum topic id. Never the General topic."
+          },
+          "dryRun": {
+            "type": "boolean"
+          },
+          "cliEntry": {
+            "type": "string",
+            "description": "Absolute path of openclaw.mjs. Defaults to the running Gateway's."
+          },
+          "timeoutMs": {
+            "type": "integer"
+          },
+          "maxSends": {
+            "type": "integer",
+            "description": "Most messages ever claimed for this dinner, counted from the ledger on disk."
+          }
+        }
+      },
+      "inbound": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Optional, private. Binds one Telegram group to one dinner: Vigilia tool calls from Telegram turns act only on that dinner, never draft one, and only relay messages reach Telegram. Routing and sender allowlist stay in OpenClaw's Telegram channel config.",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "dinnerId": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "telegram"
+            ]
+          },
+          "chatId": {
+            "type": "string",
+            "description": "Private test group id (-100…)."
+          },
+          "senderId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "The one Telegram user id allowed to report. Also set in the channel's groupAllowFrom."
+          }
+        }
+      }
+    }
+  }
+}

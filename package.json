@@ -1,0 +1,64 @@
+{
+  "name": "openclaw-vigilia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenClaw plugin that keeps a shared dinner on schedule and updates only the cooks whose plans change.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.22.1 <25 || >=26.12.1"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "replay": "node scripts/replay.ts",
+    "console": "node scripts/host-console.ts",
+    "demo": "node scripts/dashboard.ts --demo",
+    "dashboard": "node scripts/dashboard.ts",
+    "ui:check": "node scripts/ui-check.mjs --out .runtime/ui-review",
+    "replay:recorded": "node scripts/dashboard.ts --recorded evidence/recorded-run-2026-12-17-b",
+    "replay:context": "node scripts/dashboard.ts --recorded evidence/context-check-2026-12-17 --port 18951",
+    "replay:evening": "node scripts/dashboard.ts --recorded evidence/telegram-evening-2026-12-18 --chapters demo/eve-tg2.story.json --port 18953",
+    "demo:build": "node --disable-warning=ExperimentalWarning scripts/build-demo.ts --out dist/demo",
+    "demo:serve": "node scripts/serve-static.mjs --dir dist/demo --base /vigilia/ --port 18970",
+    "demo:check": "node scripts/demo-check.mjs --dir dist/demo --out .runtime/demo-review",
+    "replay:check": "node scripts/replay-check.mjs --out .runtime/replay-review"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.14"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "openclaw": "2026.12.14",
+    "playwright-core": "1.66.0",
+    "typescript": "7.0.2"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.14",
+      "minGatewayVersion": "2026.12.14"
+    },
+    "build": {
+      "openclawVersion": "2026.12.14",
+      "pluginSdkVersion": "2026.12.14"
+    }
+  },
+  "files": [
+    "index.ts",
+    "openclaw.plugin.json",
+    "src",
+    "skills",
+    "agent",
+    "data",
+    "scripts",
+    "README.md",
+    "web",
+    "evidence/recorded-run-2026-12-17-b",
+    "evidence/context-check-2026-12-17",
+    "evidence/telegram-evening-2026-12-18",
+    "demo"
+  ]
+}

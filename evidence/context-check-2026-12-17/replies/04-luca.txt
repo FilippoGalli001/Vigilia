@@ -1,0 +1,59 @@
+WebChat transcript (Control UI, headless Chrome, 2026-12-17T22:19:53.030Z)
+
+Dinner plan for tonight: roast timing
+Skip to message composer
+
+Recording Jo's delay.
+
+Used tools
+
+I've recorded Jo's delay, and nothing changes in the kitchen. Jo now arrives around 7:40. Jo isn't bringing or cooking anything, so the plan stays as it was:
+
+Tart: Alex bakes it from 7:25 to 7:45.
+Rolls: Bea bakes them from 7:45 to 8:00.
+Sauce: Bea makes it from 7:46 to 7:56.
+Table: Lee sets it from 7:30 to 7:40.
+
+No card updates are due right now.
+
+Vigilia
+1m ago
+
+New message in the dinner chat (dinner eve-ctx1):
+[19:16] Luca: I'm 20 minutes late.
+
+G
+Just now
+
+Recording Luca's delay.
+
+Preview Change
+
+It's a standing-order reorder (same course times, same cooks), so I'm committing it.
+
+Used tools
+
+I've recorded that Luca is 20 minutes late, so he'll arrive around 7:40 with the tart. I committed a reorder (plan revision 2). Dinner and the tart stay at 8:00, and the same people cook.
+
+New plan
+
+Roast: Alex has it in until 7:20, as before.
+Rolls: Bea bakes them from 7:25 to 7:40. They'll sit up to 20 minutes before dinner, which is their limit.
+Table: Lee sets it from 7:30 to 7:40, as before.
+Tart: Alex bakes it from 7:40 to 8:00. It comes out as dinner starts.
+Sauce: Bea makes it from 7:46 to 7:56, as before.
+
+Things to know
+
+Bea has to start the rolls by 7:25, or this option expires.
+The tart start depends on Luca actually arriving by 7:40.
+
+I updated the local cards for Alex and Bea. Bea needs to start the rolls early, so please tell her. Lee's card didn't change.
+
+Vigilia
+Just now
+Chat composer
+Message Vigilia
+Default
+Sonnet 5.5
+High

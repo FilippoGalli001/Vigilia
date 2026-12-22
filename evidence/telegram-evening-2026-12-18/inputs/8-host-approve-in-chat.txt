@@ -1,0 +1,2 @@
+Telegram, topic General, with a mention of the bot (written here as @bot):
+@bot Host: approve A.

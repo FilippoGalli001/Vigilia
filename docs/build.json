@@ -1,0 +1,79 @@
+{
+ "builtBy": "scripts/build-demo.ts",
+ "story": "demo/eve-tg2.story.json",
+ "run": "evidence/telegram-evening-2026-12-18",
+ "frames": 96,
+ "chapters": 13,
+ "files": [
+  {
+   "path": "data/run.json",
+   "bytes": 1334909,
+   "sha256": "559b6053ae1e90bcdae3834f3762d8b83f87b81f967050d44b2dac77fa303712"
+  },
+  {
+   "path": "data/story.json",
+   "bytes": 10937,
+   "sha256": "b6ab2b8a41c133f11843db285645e040a1ae2d738c39c25c0609d532c56e8e7f"
+  },
+  {
+   "path": "engine/scenario.js",
+   "bytes": 4348,
+   "sha256": "8c3f3f6f7eab162f6d5f36b08d09cf5c6acfb3fb6053b7192bb498f482feb0e9"
+  },
+  {
+   "path": "engine/options.js",
+   "bytes": 5043,
+   "sha256": "47538cc25d9eed6da96ec4f5b9eb6d46a2bceb20d24584fb2666f5fee190fbfd"
+  },
+  {
+   "path": "engine/solver.js",
+   "bytes": 8752,
+   "sha256": "7688a869a7fa28b5859b2940df4e84c652143c89c712aab447b4f2bdfafd0c94"
+  },
+  {
+   "path": "engine/clock.js",
+   "bytes": 1068,
+   "sha256": "4a71d6b3bc09342a4f95bfce200c963bba3cb6baec52ba6373fc06b6027be45c"
+  },
+  {
+   "path": "engine/model.js",
+   "bytes": 3508,
+   "sha256": "c798007cf78b285c7325ebb946babcf51e0fe3154b73be8f4f0f4daf2987e4e8"
+  },
+  {
+   "path": "engine/christmas-eve.json.js",
+   "bytes": 2050,
+   "sha256": "dd5b3d8bba06e4513462d43d24b8cb7fbc8b8fc30f0e4eb43be61d09015e9aed"
+  },
+  {
+   "path": "index.html",
+   "bytes": 11608,
+   "sha256": "2a28215bb673b8ababd589d053a982966b19a568fdce795ed44557a69f31d37f"
+  },
+  {
+   "path": "demo.js",
+   "bytes": 21613,
+   "sha256": "f1058870415d374e23a7e0a19e919a44bfc5da4bd00583e6d7cb2b093b5d073e"
+  },
+  {
+   "path": "demo.css",
+   "bytes": 15333,
+   "sha256": "71aae9455387d823c9a30a5f3e1d699ea5fc9ca07b7d4f439c4e7a24cea450ba"
+  },
+  {
+   "path": "app.js",
+   "bytes": 38965,
+   "sha256": "d49e4f2ad42bb02b3aa0075e2376147d46de460ce89be1e833cd1a5b1722ed36"
+  },
+  {
+   "path": "style.css",
+   "bytes": 19716,
+   "sha256": "6cef9faebdae23e588c0541088dea81cd6625d550bb86b012cf5436d89a982c1"
+  },
+  {
+   "path": ".nojekyll",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ ]
+}

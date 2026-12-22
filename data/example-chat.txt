@@ -1,0 +1,14 @@
+Synthetic group chat for the example dinner. All names and times are fictional.
+Durations are planning assumptions, not cooking advice.
+
+[18:40] Alex: Roast went in at 6. It comes out at 7:20 at 200 °C and needs to rest at least 15 minutes out of the oven. Switching the oven to 180 °C takes 5 minutes after that.
+[18:41] Alex: Only one shelf works, so one tray at a time.
+[18:42] Alex: Dinner at 8.
+[18:43] Sam: I'll bring my tart, arriving around 7:20. Alex, can you bake it? 20 minutes, and it shouldn't sit more than 15 minutes before we eat it.
+[18:43] Alex: Sure, I'll bake the tart.
+[18:44] Bea: I'm doing the rolls, they're ready to go in. 15 minutes in the oven, and they're fine for up to 20 minutes after.
+[18:44] Bea: I need a minute to load them and a minute to take them out.
+[18:45] Bea: I'll also do the gravy-style sauce on the stove. 10 minutes, and I can't leave it. Best within 10 minutes of serving, ideally done about 5 minutes before.
+[18:46] Jo: I'll be there at 7:20, nothing to bring!
+[18:47] Lee: I'll set the table at 7:30, takes 10 minutes.
+[18:48] Alex: If we have to move things, keep Bea's sauce time if possible, then fresh rolls, then the freshest tart.

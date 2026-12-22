@@ -1,0 +1,443 @@
+{
+ "schema": 1,
+ "title": "Dinner",
+ "source": {
+  "kind": "openclaw",
+  "recorded": false,
+  "label": "OpenClaw run · live"
+ },
+ "clock": {
+  "now": 70,
+  "time": "19:10",
+  "mode": "simulated, set by hand"
+ },
+ "version": 8,
+ "factsRevision": 0,
+ "planRevision": 1,
+ "serve": {
+  "big": "20:00",
+  "caption": "Dinner and tart · confirmed",
+  "others": []
+ },
+ "headline": "Plan confirmed: everything at 20:00. First cards for Alex, Bea and Lee.",
+ "chips": [
+  {
+   "kind": "confirmed",
+   "text": "Confirmed · revision 1"
+  }
+ ],
+ "timeline": {
+  "axis": {
+   "start": 60,
+   "end": 150,
+   "ticks": [
+    {
+     "minute": 60,
+     "time": "19:00",
+     "label": "19:00"
+    },
+    {
+     "minute": 70,
+     "time": "19:10",
+     "label": "19:10"
+    },
+    {
+     "minute": 80,
+     "time": "19:20",
+     "label": "19:20"
+    },
+    {
+     "minute": 90,
+     "time": "19:30",
+     "label": "19:30"
+    },
+    {
+     "minute": 100,
+     "time": "19:40",
+     "label": "19:40"
+    },
+    {
+     "minute": 110,
+     "time": "19:50",
+     "label": "19:50"
+    },
+    {
+     "minute": 120,
+     "time": "20:00",
+     "label": "20:00"
+    },
+    {
+     "minute": 130,
+     "time": "20:10",
+     "label": "20:10"
+    },
+    {
+     "minute": 140,
+     "time": "20:20",
+     "label": "20:20"
+    },
+    {
+     "minute": 150,
+     "time": "20:30",
+     "label": "20:30"
+    }
+   ]
+  },
+  "lanes": [
+   {
+    "id": "r-oven",
+    "label": "Oven (one shelf)"
+   },
+   {
+    "id": "s-stove",
+    "label": "Stove"
+   },
+   {
+    "id": "s-table",
+    "label": "Table"
+   }
+  ],
+  "bars": [
+   {
+    "key": "p:roast",
+    "task": "roast",
+    "lane": "r-oven",
+    "label": "Roast",
+    "cook": "Alex",
+    "start": 0,
+    "end": 80,
+    "time": "18:00–19:20",
+    "state": "started",
+    "color": 0
+   },
+   {
+    "key": "p:tart-bake",
+    "task": "tart-bake",
+    "lane": "r-oven",
+    "label": "Bake the tart",
+    "cook": "Alex",
+    "start": 85,
+    "end": 105,
+    "time": "19:25–19:45",
+    "state": "planned",
+    "color": 1
+   },
+   {
+    "key": "p:rolls",
+    "task": "rolls",
+    "lane": "r-oven",
+    "label": "Bake the rolls",
+    "cook": "Bea",
+    "start": 105,
+    "end": 120,
+    "time": "19:45–20:00",
+    "state": "planned",
+    "color": 2
+   },
+   {
+    "key": "p:sauce",
+    "task": "sauce",
+    "lane": "s-stove",
+    "label": "Sauce",
+    "cook": "Bea",
+    "start": 106,
+    "end": 116,
+    "time": "19:46–19:56",
+    "state": "planned",
+    "color": 3
+   },
+   {
+    "key": "p:table",
+    "task": "table",
+    "lane": "s-table",
+    "label": "Set the table",
+    "cook": "Lee",
+    "start": 90,
+    "end": 100,
+    "time": "19:30–19:40",
+    "state": "planned",
+    "color": 4
+   }
+  ],
+  "changeovers": [
+   {
+    "lane": "r-oven",
+    "start": 80,
+    "end": 85,
+    "label": "200 °C → 180 °C"
+   }
+  ],
+  "courses": [
+   {
+    "minute": 120,
+    "time": "20:00",
+    "label": "Dinner · Tart"
+   }
+  ],
+  "before": null,
+  "previews": []
+ },
+ "people": [
+  {
+   "id": "alex",
+   "name": "Alex",
+   "tasks": [
+    "Roast",
+    "Bake the tart"
+   ],
+   "lines": [
+    {
+     "label": "Roast",
+     "value": "18:00–19:20",
+     "hold": false,
+     "underway": true
+    },
+    {
+     "label": "Bake the tart",
+     "value": "19:25–19:45",
+     "hold": false,
+     "underway": false
+    }
+   ],
+   "card": {
+    "time": "19:10",
+    "revision": 1,
+    "seq": 1
+   },
+   "change": "first",
+   "unchangedSince": null,
+   "notices": [],
+   "pending": []
+  },
+  {
+   "id": "bea",
+   "name": "Bea",
+   "tasks": [
+    "Bake the rolls",
+    "Sauce"
+   ],
+   "lines": [
+    {
+     "label": "Bake the rolls",
+     "value": "19:45–20:00",
+     "hold": false,
+     "underway": false
+    },
+    {
+     "label": "Sauce",
+     "value": "19:46–19:56",
+     "hold": false,
+     "underway": false
+    }
+   ],
+   "card": {
+    "time": "19:10",
+    "revision": 1,
+    "seq": 1
+   },
+   "change": "first",
+   "unchangedSince": null,
+   "notices": [],
+   "pending": []
+  },
+  {
+   "id": "lee",
+   "name": "Lee",
+   "tasks": [
+    "Set the table"
+   ],
+   "lines": [
+    {
+     "label": "Set the table",
+     "value": "19:30–19:40",
+     "hold": false,
+     "underway": false
+    }
+   ],
+   "card": {
+    "time": "19:10",
+    "revision": 1,
+    "seq": 1
+   },
+   "change": "first",
+   "unchangedSince": null,
+   "notices": [],
+   "pending": []
+  }
+ ],
+ "decision": null,
+ "lastCommit": {
+  "revision": 1,
+  "time": "19:10",
+  "by": "host-console"
+ },
+ "lastChoice": null,
+ "hold": null,
+ "proof": {
+  "facts": [],
+  "deliveries": [
+   {
+    "time": "19:10",
+    "recipient": "Host",
+    "kind": "card update",
+    "actionId": "card:host:1:71f43e4f2c2a",
+    "revision": 1,
+    "text": "Current plan: Dinner and Tart at 20:00."
+   },
+   {
+    "time": "19:10",
+    "recipient": "Alex",
+    "kind": "card update",
+    "actionId": "card:alex:1:b4405250f9b9",
+    "revision": 1,
+    "text": "Roast: 18:00–19:20 (under way). Bake the tart: 19:25–19:45."
+   },
+   {
+    "time": "19:10",
+    "recipient": "Bea",
+    "kind": "card update",
+    "actionId": "card:bea:1:6fb2412a9a5a",
+    "revision": 1,
+    "text": "Bake the rolls: 19:45–20:00. Sauce: 19:46–19:56."
+   },
+   {
+    "time": "19:10",
+    "recipient": "Lee",
+    "kind": "card update",
+    "actionId": "card:lee:1:fe00771292ec",
+    "revision": 1,
+    "text": "Set the table: 19:30–19:40."
+   }
+  ],
+  "consents": [
+   {
+    "time": "19:10",
+    "proposal": "p1-162513395b10",
+    "option": "setup",
+    "via": "local-host-console"
+   }
+  ],
+  "events": [
+   {
+    "version": 1,
+    "time": "18:00",
+    "kind": "draft",
+    "text": "Draft recorded: 5 tasks, 5 people."
+   },
+   {
+    "version": 2,
+    "time": "18:00",
+    "kind": "proposal",
+    "text": "Plan ready for the host to confirm: Dinner and Tart at 20:00."
+   },
+   {
+    "version": 3,
+    "time": "19:10",
+    "kind": "clock",
+    "text": "Test clock set to 19:10 on the host page (simulated time)."
+   },
+   {
+    "version": 4,
+    "time": "19:10",
+    "kind": "commit",
+    "text": "Host chose the plan on the local console: Dinner and Tart at 20:00. Plan revision 1."
+   },
+   {
+    "version": 5,
+    "time": "19:10",
+    "kind": "delivery",
+    "text": "Local card for the host: Current plan: Dinner and Tart at 20:00."
+   },
+   {
+    "version": 6,
+    "time": "19:10",
+    "kind": "delivery",
+    "text": "Local card for Alex: Roast: 18:00–19:20 (under way). Bake the tart: 19:25–19:45."
+   },
+   {
+    "version": 7,
+    "time": "19:10",
+    "kind": "delivery",
+    "text": "Local card for Bea: Bake the rolls: 19:45–20:00. Sauce: 19:46–19:56."
+   },
+   {
+    "version": 8,
+    "time": "19:10",
+    "kind": "delivery",
+    "text": "Local card for Lee: Set the table: 19:30–19:40."
+   }
+  ],
+  "observed": [
+   {
+    "at": "11:07:48",
+    "kind": "tool",
+    "tool": "draft_dinner",
+    "ok": false
+   },
+   {
+    "at": "11:09:44",
+    "kind": "tool",
+    "tool": "draft_dinner",
+    "ok": true
+   },
+   {
+    "at": "11:11:35",
+    "kind": "tool",
+    "tool": "due_actions",
+    "ok": true
+   },
+   {
+    "at": "11:11:37",
+    "kind": "hook",
+    "tool": "deliver_cue",
+    "blocked": false,
+    "trigger": "cron"
+   },
+   {
+    "at": "11:11:37",
+    "kind": "tool",
+    "tool": "deliver_cue",
+    "ok": true
+   },
+   {
+    "at": "11:11:37",
+    "kind": "hook",
+    "tool": "deliver_cue",
+    "blocked": false,
+    "trigger": "cron"
+   },
+   {
+    "at": "11:11:37",
+    "kind": "tool",
+    "tool": "deliver_cue",
+    "ok": true
+   },
+   {
+    "at": "11:11:38",
+    "kind": "hook",
+    "tool": "deliver_cue",
+    "blocked": false,
+    "trigger": "cron"
+   },
+   {
+    "at": "11:11:38",
+    "kind": "tool",
+    "tool": "deliver_cue",
+    "ok": true
+   },
+   {
+    "at": "11:11:38",
+    "kind": "hook",
+    "tool": "deliver_cue",
+    "blocked": false,
+    "trigger": "cron"
+   },
+   {
+    "at": "11:11:39",
+    "kind": "tool",
+    "tool": "deliver_cue",
+    "ok": true
+   }
+  ]
+ }
+}

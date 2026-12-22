@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "entries": {
+    "eve-tg1|r2|alex|card:alex:2:11263b103c9a": {
+      "key": "eve-tg1|r2|alex|card:alex:2:11263b103c9a",
+      "planRevision": 2,
+      "recipient": "alex",
+      "actionId": "card:alex:2:11263b103c9a",
+      "text": "Alex, bake the tart at 19:40 instead of 19:25. Dinner stays at 20:00.",
+      "mode": "send",
+      "status": "accepted",
+      "claimedAt": "2026-12-18T10:16:18.853Z",
+      "settledAt": "2026-12-18T10:17:11.622Z"
+    },
+    "eve-tg1|r2|bea|card:bea:2:7917f1835721": {
+      "key": "eve-tg1|r2|bea|card:bea:2:7917f1835721",
+      "planRevision": 2,
+      "recipient": "bea",
+      "actionId": "card:bea:2:7917f1835721",
+      "text": "Bea, bake the rolls at 19:25 instead of 19:45. Dinner stays at 20:00.",
+      "mode": "send",
+      "status": "accepted",
+      "claimedAt": "2026-12-18T10:16:19.404Z",
+      "settledAt": "2026-12-18T10:17:10.747Z"
+    }
+  }
+}

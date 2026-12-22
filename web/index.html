@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Vigilia</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app" data-state="loading">
+  <header class="top">
+    <div class="brand">Vigilia</div>
+    <div class="dinner" id="title">Loading…</div>
+    <div class="meta">
+      <span class="chip source" id="source"></span>
+      <span class="clock"><span class="tag">Dinner clock</span> <b class="num" id="clock">--:--</b> <small id="clockMode"></small></span>
+      <span class="conn" id="conn" role="status" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="When we eat and what changed">
+    <div class="serve" id="serve" data-status="none">
+      <div class="tag" id="serveCaption"></div>
+      <div class="time num" id="serveTime">–</div>
+      <div class="others" id="serveNote"></div>
+    </div>
+    <div class="story" aria-live="polite">
+      <p class="event" id="event"></p>
+      <p class="ask" id="ask" hidden></p>
+      <p class="cards-line" id="cardsLine" hidden></p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <p class="oc-line" id="ocLine" hidden></p>
+  </section>
+
+  <main class="grid">
+    <section class="panel timeline" aria-labelledby="tlTitle">
+      <div class="panel-head">
+        <h2 id="tlTitle">Kitchen timeline</h2>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="tl" id="tl">
+        <div class="tl-labels" id="tlLabels"></div>
+        <div class="tl-body" id="tlBody">
+          <div class="axis" id="axis"></div>
+          <div class="tracks" id="tracks"></div>
+          <div class="markers" id="markers" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="empty" id="tlEmpty" hidden>No plan yet.</p>
+    </section>
+
+    <aside class="panel decision" id="decision" aria-labelledby="decTitle">
+      <div class="panel-head"><h2 id="decTitle">Host decision</h2></div>
+      <div id="decBody"></div>
+      <p class="result" id="decResult" role="status" aria-live="polite"></p>
+    </aside>
+
+    <section class="people" aria-labelledby="peopleTitle">
+      <div class="panel-head people-head">
+        <h2 id="peopleTitle">Cooks</h2>
+        <span class="note">Local cards as delivered. Plan changes and reminders are marked apart.</span>
+      </div>
+      <div class="cards" id="people"></div>
+    </section>
+  </main>
+
+  <section class="panel recording" id="recording" hidden aria-label="Replay">
+    <div class="rp-head">
+      <div class="rp-now">
+        <span class="tag" id="chapterTag"></span>
+        <b id="chapterTitle"></b>
+      </div>
+      <div class="buttons rp-buttons">
+        <button type="button" id="rpRestart" class="quiet" data-focus="rp-restart">Restart</button>
+        <button type="button" id="rpPrev" data-focus="rp-prev" aria-label="Previous chapter">‹ Previous</button>
+        <button type="button" id="rpPlay" class="primary" data-focus="rp-play" aria-pressed="false">Play</button>
+        <button type="button" id="rpNext" data-focus="rp-next" aria-label="Next chapter">Next ›</button>
+      </div>
+    </div>
+    <ol class="chapters" id="chapterList" aria-label="Chapters"></ol>
+    <p class="result" id="rpNote" role="status" aria-live="polite"></p>
+    <details class="frames" id="framesBox">
+      <summary><span id="frameNow"></span></summary>
+      <div class="frame-row">
+        <button type="button" id="framePrev" data-focus="frame-prev">Previous frame</button>
+        <button type="button" id="frameNext" data-focus="frame-next">Next frame</button>
+        <label class="dim" for="frameInput">Go to frame</label>
+        <input id="frameInput" inputmode="numeric" pattern="\d{1,4}" size="4" autocomplete="off">
+        <small class="dim">Every saved frame, for technical inspection. Some are moments between two steps.</small>
+      </div>
+    </details>
+  </section>
+
+  <details class="panel proof" id="proof">
+    <summary><span>How we know</span> <small id="proofSummary"></small></summary>
+    <div class="proof-body" id="proofBody"></div>
+  </details>
+
+  <section class="panel testing" id="testing" hidden aria-labelledby="testTitle">
+    <div class="panel-head"><h2 id="testTitle">Test controls</h2><span class="note">Simulated time and scenes. Host view only.</span></div>
+    <div class="test-row" id="sceneRow" hidden>
+      <div><span class="tag">Scene</span> <b id="sceneNow"></b><div class="dim" id="sceneNext"></div></div>
+      <div class="buttons">
+        <button type="button" id="sceneNextBtn" data-focus="scene-next">Next scene</button>
+        <button type="button" id="sceneRestart" class="quiet" data-focus="scene-restart">Restart</button>
+      </div>
+      <ol class="scene-log" id="sceneLog"></ol>
+    </div>
+    <form class="test-row" id="clockForm">
+      <label for="clockInput"><span class="tag">Test clock</span></label>
+      <input id="clockInput" name="now" inputmode="numeric" pattern="\d{1,2}:\d{2}" size="6" autocomplete="off" aria-describedby="clockHelp">
+      <button type="submit" data-focus="clock-set">Set dinner clock</button>
+      <small id="clockHelp" class="dim">Simulated dinner time for local tests and replays.</small>
+    </form>
+    <p class="result" id="testResult" role="status" aria-live="polite"></p>
+  </section>
+
+  <footer class="foot">
+    <span>Synthetic dinner data. Times are planning assumptions, not cooking advice.</span>
+    <button type="button" class="link" id="motion" aria-pressed="false">Reduce motion</button>
+  </footer>
+</div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

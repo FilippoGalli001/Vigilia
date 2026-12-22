@@ -1,0 +1,15 @@
+{
+ "note": "Chapter index for the replay. Each entry points at a saved frame (1-based, in file order). The frames themselves are unchanged.",
+ "chapters": [
+  { "frame": 8, "title": "Plan confirmed, first cards delivered" },
+  { "frame": 11, "title": "Jo is 20 minutes late: nothing changes" },
+  { "frame": 19, "title": "OpenClaw blocks two delivery attempts" },
+  { "frame": 21, "title": "Sam is 20 minutes late: the rolls go first" },
+  { "frame": 25, "title": "Reminder to Bea: rolls in now" },
+  { "frame": 33, "title": "Reminder to Lee: set the table" },
+  { "frame": 40, "title": "The rolls need 10 more minutes: two options" },
+  { "frame": 44, "title": "Has the sauce started? Bea is asked" },
+  { "frame": 47, "title": "The sauce has not started: option B is off" },
+  { "frame": 52, "title": "The host approves A: new cards" }
+ ]
+}

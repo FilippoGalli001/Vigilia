@@ -1,0 +1,48 @@
+WebChat transcript (Control UI, headless Chrome, 2026-12-18T10:16:40.838Z)
+
+Dinner plan for eve-tg1
+Skip to message composer
+
+I'll record Jo's delay and check whether it affects anything.
+
+Preview Change
+
+No kitchen changes; I'll check whether anything is due now.
+
+Due Actions
+
+Noted: Jo is now expected at about 7:40. Nothing changes in the kitchen, since Jo isn't bringing or cooking anything. Dinner stays at 8:00 and nothing is due right now.
+
+Vigilia
+3m ago
+
+New message in the dinner chat (dinner eve-tg1):
+[19:16] Luca: I'm 20 minutes late.
+
+G
+Just now
+Preview Change
+
+This is a reorder within standing orders (same serving time, same cooks), so I'll commit it.
+
+Used tools
+
+Bea needs to put the rolls in at 7:25, so please tell her now. Luca's delay means the rolls and tart swap places in the oven. Dinner is still at 8:00, with the same cooks.
+
+Who	Task	Was	Now
+Bea	Rolls	7:45–8:00	7:25–7:40
+Alex	Tart	7:25–7:45	7:40–8:00
+
+The roast still comes out at 7:20, and the sauce (7:46) and table (7:30) don't change.
+
+I've updated Alex's and Bea's local cards. A copy was also handed off for each of their Telegram topics, but I can't confirm it arrived.
+
+Watch Luca: the tart has to go in the moment Luca arrives at 7:40. If Luca's going to be any later, tell me straight away. The rolls will also wait the full 20 minutes before dinner.
+
+Vigilia
+Just now
+Chat composer
+Message Vigilia
+Default
+Sonnet 5.5
+High

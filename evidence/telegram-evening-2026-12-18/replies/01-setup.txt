@@ -1,0 +1,39 @@
+WebChat transcript (Control UI, headless Chrome, 2026-12-18T11:38:12.381Z)
+
+Dinner roast timing plan
+Skip to message composer
+Read files
+
+I'm turning the chat into a draft plan now.
+
+Draft Dinner
+
+I've drafted tonight's plan for dinner at 8:00. It isn't live yet: please confirm it on the local host console. I can't do that from chat.
+
+Time	Who	What
+6:00–7:20	Alex	Roast, already in at 200 °C; it rests once it's out
+7:20–7:25	Oven	Switch to 180 °C
+7:25–7:45	Alex	Bake Sam's tart
+7:30–7:40	Lee	Set the table
+7:45–8:00	Bea	Rolls (load at 7:45, out at 8:00)
+7:46–7:56	Bea	Sauce on the stove
+8:00	Everyone	Eat
+
+The tight spot: Sam is due around 7:20, and Alex needs to start the tart by 7:25. If Sam is running late, tell me as soon as you hear.
+
+Your priorities: if things have to move, I'll protect Bea's sauce time first, then fresh rolls, then the freshest tart. The sauce finishes 4 minutes before dinner, close to Bea's ideal of 5.
+
+Please check my assumptions before you confirm:
+
+Bea: she's already there and free to cook.
+Tart: it's eaten at 8:00. If it's for dessert later, tell me what time.
+
+Jo arrives at 7:20 and has no job in this plan.
+
+Vigilia
+Just now
+Chat composer
+Message Vigilia
+Default
+Sonnet 5.5
+High

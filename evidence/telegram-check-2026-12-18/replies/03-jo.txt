@@ -1,0 +1,54 @@
+WebChat transcript (Control UI, headless Chrome, 2026-12-18T10:13:43.303Z)
+
+Dinner plan for eve-tg1
+Skip to message composer
+Draft Dinner
+
+The plan is saved, but it isn't active yet. Please confirm it on the local host console, by 19:25 at the latest.
+
+Time	Who	What
+18:00–19:20	Alex	Roast, then it rests until dinner
+19:25–19:45	Alex	Bake Luca's tart at 180 °C
+19:30–19:40	Lee	Set the table
+19:45–20:00	Bea	Bake the rolls (hands needed to load and unload)
+19:46–19:56	Bea	Sauce on the stove
+20:00	Everyone	Dinner and tart
+
+What it depends on
+
+Oven: it takes one tray at a time, and needs 5 minutes to drop from 200 to 180 °C.
+Luca: the tart needs to arrive around 7:20, and Alex has to start it by 7:25.
+Freshness: the tart can wait up to 15 minutes, the rolls up to 20 and the sauce up to 10.
+Bea: she's busy for a minute at each end of the rolls, and for the whole 10 minutes of the sauce.
+Lee: setting the table takes 10 minutes of Lee's time.
+
+Tight spots
+
+The tart waits the full 15 minutes, so there's no spare room there. If Luca's running late, tell me straight away.
+The sauce finishes 4 minutes before dinner rather than your ideal 5, so Bea isn't starting it while loading the rolls.
+Vigilia
+3m ago
+
+New message in the dinner chat (dinner eve-tg1):
+[19:15] Jo: I'm 20 minutes late.
+
+G
+Just now
+
+I'll record Jo's delay and check whether it affects anything.
+
+Preview Change
+
+No kitchen changes; I'll check whether anything is due now.
+
+Due Actions
+
+Noted: Jo is now expected at about 7:40. Nothing changes in the kitchen, since Jo isn't bringing or cooking anything. Dinner stays at 8:00 and nothing is due right now.
+
+Vigilia
+Just now
+Chat composer
+Message Vigilia
+Default
+Sonnet 5.5
+High

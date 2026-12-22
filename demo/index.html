@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-static="data/run.json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Vigilia, an OpenClaw plugin: replay of a recorded dinner coordinated over Telegram, and a delay simulation on the same scheduling engine.">
+<title>Vigilia · a dinner that keeps itself on time</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the demo</a>
+<header class="d-top">
+  <div class="d-brand">
+    <span class="d-mark">Vigilia</span>
+    <span class="d-pitch">An OpenClaw plugin that keeps a shared dinner on time, and tells only the cooks whose plan changed.</span>
+  </div>
+  <nav class="d-tabs" role="tablist" aria-label="Demo modes">
+    <button type="button" role="tab" id="tabRun" aria-controls="runPanel" aria-selected="true">Watch the real run</button>
+    <button type="button" role="tab" id="tabDelay" aria-controls="delayPanel" aria-selected="false" tabindex="-1">Try a delay</button>
+  </nav>
+</header>
+
+<main id="main">
+<section id="runPanel" class="d-panel" role="tabpanel" aria-labelledby="tabRun" tabindex="-1">
+  <div class="d-intro">
+    <p class="d-label"><span class="d-pill">Recorded OpenClaw run · Simulated dinner clock</span></p>
+    <h1 class="dl-q run-q">One dinner, run from a Telegram group</h1>
+    <p class="d-lede">One oven. Dinner at 20:00. OpenClaw updates only the cooks whose plans change. <a href="#limits" class="d-jump" id="limitsLink" data-jump="limits">What this recording shows</a></p>
+  </div>
+
+  <div class="app" id="app" data-state="loading">
+    <header class="top">
+      <div class="brand">Vigilia</div>
+      <div class="dinner" id="title">Loading…</div>
+      <div class="meta">
+        <span class="chip source" id="source"></span>
+        <span class="clock"><span class="tag">Dinner clock</span> <b class="num" id="clock">--:--</b> <small id="clockMode"></small></span>
+        <span class="conn" id="conn" role="status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <section class="panel recording" id="recording" hidden aria-label="Replay" tabindex="-1">
+      <div class="rp-head">
+        <div class="rp-now">
+          <span class="tag" id="chapterTag"></span>
+          <b id="chapterTitle"></b>
+        </div>
+        <div class="buttons rp-buttons">
+          <button type="button" id="rpRestart" class="quiet" data-focus="rp-restart">Restart</button>
+          <button type="button" id="rpPrev" data-focus="rp-prev" aria-label="Previous chapter">‹ Previous</button>
+          <button type="button" id="rpPlay" class="primary" data-focus="rp-play" aria-pressed="false">Play</button>
+          <button type="button" id="rpNext" data-focus="rp-next" aria-label="Next chapter">Next ›</button>
+        </div>
+      </div>
+      <ol class="chapters" id="chapterList" aria-label="Chapters"></ol>
+      <p class="result" id="rpNote" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="hero" aria-label="When we eat and what changed">
+      <div class="serve" id="serve" data-status="none">
+        <div class="tag" id="serveCaption"></div>
+        <div class="time num" id="serveTime">–</div>
+        <div class="others" id="serveNote"></div>
+      </div>
+      <div class="story" aria-live="polite">
+        <p class="event" id="event"></p>
+        <p class="ask" id="ask" hidden></p>
+        <p class="cards-line" id="cardsLine" hidden></p>
+        <div class="chips" id="chips"></div>
+      </div>
+      <p class="oc-line" id="ocLine" hidden></p>
+    </section>
+
+    <div class="grid">
+      <section class="panel timeline" aria-labelledby="tlTitle">
+        <div class="panel-head">
+          <h2 id="tlTitle">Kitchen timeline</h2>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="tl" id="tl">
+          <div class="tl-labels" id="tlLabels"></div>
+          <div class="tl-body" id="tlBody">
+            <div class="axis" id="axis"></div>
+            <div class="tracks" id="tracks"></div>
+            <div class="markers" id="markers" aria-hidden="true"></div>
+          </div>
+        </div>
+        <p class="empty" id="tlEmpty" hidden>No plan yet.</p>
+      </section>
+
+      <div class="side-col">
+        <aside class="panel transcript" id="transcript" aria-labelledby="trTitle">
+          <div class="panel-head"><h2 id="trTitle">Telegram transcript</h2><span class="note" id="trWhen"></span></div>
+          <div id="trBody" aria-live="polite"></div>
+        </aside>
+        <aside class="panel decision" id="decision" aria-labelledby="decTitle">
+          <div class="panel-head"><h2 id="decTitle">Host decision</h2></div>
+          <div id="decBody"></div>
+          <p class="result" id="decResult" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+
+      <section class="people" id="cooks" aria-labelledby="peopleTitle" tabindex="-1">
+        <div class="panel-head people-head">
+          <h2 id="peopleTitle">Cooks</h2>
+          <span class="note">Local cards as delivered. Plan changes and reminders are marked apart.</span>
+          <a href="#recording" class="d-back" data-jump="recording">Back to the story ↑</a>
+        </div>
+        <div class="cards" id="people"></div>
+      </section>
+    </div>
+
+    <details class="panel frames" id="framesBox">
+      <summary><span id="frameNow"></span></summary>
+      <div class="frame-row">
+        <button type="button" id="framePrev" data-focus="frame-prev">Previous frame</button>
+        <button type="button" id="frameNext" data-focus="frame-next">Next frame</button>
+        <label class="dim" for="frameInput">Go to frame</label>
+        <input id="frameInput" inputmode="numeric" pattern="\d{1,4}" size="4" autocomplete="off">
+        <button type="button" id="tailBtn" class="quiet">After the finale</button>
+        <small class="dim">Every saved frame, for technical inspection. Some are moments between two steps.</small>
+      </div>
+    </details>
+
+    <details class="panel proof" id="proof">
+      <summary><span>How we know</span> <small id="proofSummary"></small></summary>
+      <div class="proof-body" id="proofBody"></div>
+    </details>
+
+    <section class="panel testing" id="testing" hidden aria-labelledby="testTitle">
+      <div class="panel-head"><h2 id="testTitle">Test controls</h2></div>
+      <div class="test-row" id="sceneRow" hidden>
+        <div><b id="sceneNow"></b><div class="dim" id="sceneNext"></div></div>
+        <div class="buttons">
+          <button type="button" id="sceneNextBtn">Next scene</button>
+          <button type="button" id="sceneRestart" class="quiet">Restart</button>
+        </div>
+        <ol class="scene-log" id="sceneLog"></ol>
+      </div>
+      <form class="test-row" id="clockForm">
+        <label for="clockInput"><span class="tag">Test clock</span></label>
+        <input id="clockInput" name="now" size="6" autocomplete="off">
+        <button type="submit">Set dinner clock</button>
+      </form>
+      <p class="result" id="testResult" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="foot">
+      <span>Synthetic dinner data. Times are planning assumptions, not cooking advice.</span>
+      <button type="button" class="link" id="motion" aria-pressed="false">Reduce motion</button>
+    </footer>
+  </div>
+
+  <details class="d-limits" id="limits">
+    <summary>What this recording shows, and what it doesn't</summary>
+    <ul id="limitsList"></ul>
+    <p class="dim" id="limitsSource"></p>
+  </details>
+</section>
+
+<section id="delayPanel" class="d-panel" role="tabpanel" aria-labelledby="tabDelay" tabindex="-1" hidden>
+  <div class="dl">
+    <div class="d-intro">
+      <p class="d-label"><span class="d-pill sim">Interactive simulation · Same scheduling engine</span></p>
+      <h1 class="dl-q">How late can Sam be before dinner has to change?</h1>
+      <p class="d-lede">The same dinner at 19:16. One oven: the roast comes out at 19:20, then Sam's tart, which Alex bakes, and Bea's rolls. Dinner at 20:00. Make Sam late: the plugin's own scheduling engine answers, here in the page.</p>
+    </div>
+
+    <div class="dl-control panel">
+      <div class="dl-read">
+        <label for="dlRange" class="tag">Sam’s delay</label>
+        <output id="dlNow" for="dlRange" class="dl-now num">On time</output>
+        <span class="dl-arrive dim" id="dlArrive"></span>
+      </div>
+      <div class="dl-slide">
+        <button type="button" id="dlMinus" class="dl-minus" aria-label="One minute less">−1 min</button>
+        <div class="dl-track">
+          <input type="range" id="dlRange" min="0" max="30" step="1" value="0" aria-describedby="dlVerdictHead">
+          <div class="dl-bands" id="dlBands" aria-hidden="true"></div>
+        </div>
+        <button type="button" id="dlPlus" class="dl-plus" aria-label="One minute more">+1 min</button>
+        <button type="button" id="dlReset" class="quiet dl-reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="dl-verdict panel" id="dlVerdict" aria-live="polite" aria-atomic="true">
+      <p class="dl-effect tag" id="dlEffect"></p>
+      <h2 class="dl-head" id="dlVerdictHead">Loading the engine…</h2>
+      <p class="dl-detail" id="dlDetail"></p>
+      <div class="dl-options" id="dlOptions"></div>
+    </div>
+
+    <div class="dl-grid">
+      <section class="panel" aria-labelledby="dlTlTitle">
+        <div class="panel-head"><h2 id="dlTlTitle">Plan before and after</h2><div class="legend" id="dlLegend"></div></div>
+        <div class="dl-tl" id="dlTimeline"></div>
+        <p class="dl-note" id="dlRoastNote" hidden></p>
+      </section>
+      <section class="panel" aria-labelledby="dlTasksTitle">
+        <div class="panel-head"><h2 id="dlTasksTitle">Tasks</h2></div>
+        <table class="dl-table" id="dlTable"></table>
+        <p class="dl-who" id="dlWho"></p>
+      </section>
+    </div>
+
+    <details class="d-limits" id="dlAbout">
+      <summary>What runs in this page</summary>
+      <ul>
+        <li>Each position of the slider calls <code>delayOutcome()</code> in <code>src/scenario.ts</code>, which runs <code>decideChange()</code> from <code>src/options.ts</code> and the solver in <code>src/solver.ts</code>: the files the plugin uses, with types stripped at build time. Nothing is precomputed.</li>
+        <li>OpenClaw is not running in this page. There is no agent, no scheduled wake, no host consent and no message: the simulation only shows what the engine would decide.</li>
+        <li>The dinner is the plugin's example, <code>data/christmas-eve.json</code>: the same people, oven and rules as the recorded run, with its own task names.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="d-foot">
+  <span>Vigilia · OpenClaw plugin · static demo, no account, no server, no tracking.</span>
+  <span class="dim" id="buildNote"></span>
+</footer>
+<script src="app.js" type="module"></script>
+<script src="demo.js" type="module"></script>
+</body>
+</html>

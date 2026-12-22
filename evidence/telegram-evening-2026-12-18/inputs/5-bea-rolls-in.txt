@@ -1,0 +1,2 @@
+Telegram, topic Bea, with a mention of the bot (written here as @bot):
+@bot Bea: The rolls are in the oven.

@@ -1,0 +1,161 @@
+{"at":"2026-12-18T11:37:48.715Z","kind":"tool","tool":"draft_dinner","dinnerId":"eve-tg2","ok":true,"summary":"Draft saved (version 2). The host must confirm it on the local host console; you cannot confirm it.\nDependencies to confirm:\n- \"Roast\" and \"Bake Sam's tart\" and \"Bake rolls\" share Oven (one tray at a time), one at a time.\n- Oven (one tray a"}
+{"at":"2026-12-18T11:39:57.403Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"4 action(s) due at 19:10. Deliver each with deliver_cue."}
+{"at":"2026-12-18T11:39:59.398Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T11:39:59.439Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for host. Not sent on any messaging channel."}
+{"at":"2026-12-18T11:40:00.058Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T11:40:00.175Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for alex. Not sent on any messaging channel."}
+{"at":"2026-12-18T11:40:00.685Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T11:40:00.741Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for bea. Not sent on any messaging channel."}
+{"at":"2026-12-18T11:40:01.272Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T11:40:01.356Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for lee. Not sent on any messaging channel."}
+{"at":"2026-12-18T11:40:58.720Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:10."}
+{"at":"2026-12-18T11:41:56.529Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:15."}
+{"at":"2026-12-18T11:42:56.955Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:15."}
+{"at":"2026-12-18T11:43:56.176Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:15."}
+{"at":"2026-12-18T11:44:56.672Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:15."}
+{"at":"2026-12-18T11:45:20.780Z","kind":"inbound","tool":"read_dinner","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T11:45:20.782Z","kind":"tool","tool":"read_dinner","dinnerId":"eve-tg2","ok":true,"summary":"Current dinner state."}
+{"at":"2026-12-18T11:45:23.246Z","kind":"inbound","tool":"preview_change","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T11:45:23.288Z","kind":"tool","tool":"preview_change","dinnerId":"eve-tg2","ok":true,"summary":"Effect: none. No kitchen changes."}
+{"at":"2026-12-18T11:45:25.373Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T11:45:25.402Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T11:45:56.312Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:15."}
+{"at":"2026-12-18T11:46:57.818Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:16."}
+{"at":"2026-12-18T11:47:15.850Z","kind":"inbound","tool":"preview_change","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T11:47:15.895Z","kind":"tool","tool":"preview_change","dinnerId":"eve-tg2","ok":true,"summary":"Effect: standing-order. Within standing orders. Commit with commit_change(proposalId=\"p12-4ec0cdcc8dec\", optionId=\"auto\", factsRevision=2)."}
+{"at":"2026-12-18T11:47:17.285Z","kind":"hook","hook":"before_tool_call","tool":"commit_change","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"user"}
+{"at":"2026-12-18T11:47:17.286Z","kind":"inbound","tool":"commit_change","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T11:47:17.322Z","kind":"tool","tool":"commit_change","dinnerId":"eve-tg2","ok":true,"summary":"Committed plan revision 2 under standing orders. Now call due_actions and deliver what changed."}
+{"at":"2026-12-18T11:47:18.635Z","kind":"inbound","tool":"due_actions","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T11:47:18.642Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"2 action(s) due at 19:16. Deliver each with deliver_cue."}
+{"at":"2026-12-18T11:47:20.605Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"user"}
+{"at":"2026-12-18T11:47:20.607Z","kind":"inbound","tool":"deliver_cue","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T11:47:20.638Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for alex. Not sent on any messaging channel."}
+{"at":"2026-12-18T11:47:20.648Z","kind":"relay","dinnerId":"eve-tg2","status":"claimed","recipient":"alex","planRevision":2}
+{"at":"2026-12-18T11:47:21.027Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"user"}
+{"at":"2026-12-18T11:47:21.028Z","kind":"inbound","tool":"deliver_cue","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T11:47:21.063Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for bea. Not sent on any messaging channel."}
+{"at":"2026-12-18T11:47:21.077Z","kind":"relay","dinnerId":"eve-tg2","status":"claimed","recipient":"bea","planRevision":2}
+{"at":"2026-12-18T11:47:24.574Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T11:47:24.596Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T11:47:59.396Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:16."}
+{"at":"2026-12-18T11:48:01.930Z","kind":"relay","dinnerId":"eve-tg2","status":"uncertain","recipient":"alex","planRevision":2,"reason":"not a Telegram send result (exit 0)"}
+{"at":"2026-12-18T11:48:02.813Z","kind":"relay","dinnerId":"eve-tg2","status":"uncertain","recipient":"bea","planRevision":2,"reason":"not a Telegram send result (exit 0)"}
+{"at":"2026-12-18T11:48:55.856Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:16."}
+{"at":"2026-12-18T11:49:58.324Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:16."}
+{"at":"2026-12-18T11:50:56.758Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:16."}
+{"at":"2026-12-18T11:51:57.578Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:16."}
+{"at":"2026-12-18T11:53:05.626Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:16."}
+{"at":"2026-12-18T11:53:56.472Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:16."}
+{"at":"2026-12-18T11:54:56.794Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:16."}
+{"at":"2026-12-18T11:55:55.869Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:16."}
+{"at":"2026-12-18T12:00:57.790Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:20."}
+{"at":"2026-12-18T12:01:29.944Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:20."}
+{"at":"2026-12-18T12:02:29.998Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:20."}
+{"at":"2026-12-18T12:03:29.116Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:20."}
+{"at":"2026-12-18T12:04:18.160Z","kind":"inbound","tool":"preview_change","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T12:04:18.238Z","kind":"tool","tool":"preview_change","dinnerId":"eve-tg2","ok":true,"summary":"Effect: none. No kitchen changes."}
+{"at":"2026-12-18T12:04:19.367Z","kind":"inbound","tool":"due_actions","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T12:04:19.377Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"1 action(s) due at 19:20. Deliver each with deliver_cue."}
+{"at":"2026-12-18T12:04:20.514Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"user"}
+{"at":"2026-12-18T12:04:20.517Z","kind":"inbound","tool":"deliver_cue","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T12:04:20.722Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for alex. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:04:20.731Z","kind":"relay","dinnerId":"eve-tg2","status":"skipped","reason":"nothing to announce for this cook"}
+{"at":"2026-12-18T12:04:23.824Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T12:04:23.874Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T12:04:28.748Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:20."}
+{"at":"2026-12-18T12:05:30.342Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:20."}
+{"at":"2026-12-18T12:06:29.323Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"1 action(s) due at 19:25. Deliver each with deliver_cue."}
+{"at":"2026-12-18T12:06:31.425Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:06:31.468Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for bea. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:06:31.473Z","kind":"relay","dinnerId":"eve-tg2","status":"skipped","reason":"reminders stay on the local cards"}
+{"at":"2026-12-18T12:07:29.271Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:25."}
+{"at":"2026-12-18T12:08:24.798Z","kind":"inbound","tool":"read_dinner","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T12:08:24.802Z","kind":"tool","tool":"read_dinner","dinnerId":"eve-tg2","ok":true,"summary":"Current dinner state."}
+{"at":"2026-12-18T12:08:27.023Z","kind":"inbound","tool":"preview_change","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T12:08:27.060Z","kind":"tool","tool":"preview_change","dinnerId":"eve-tg2","ok":true,"summary":"Effect: none. No kitchen changes."}
+{"at":"2026-12-18T12:08:28.879Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"1 action(s) due at 19:25. Deliver each with deliver_cue."}
+{"at":"2026-12-18T12:08:29.408Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T12:08:29.432Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T12:08:30.610Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:08:30.644Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for bea. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:08:30.647Z","kind":"relay","dinnerId":"eve-tg2","status":"skipped","reason":"nothing to announce for this cook"}
+{"at":"2026-12-18T12:09:30.027Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:25."}
+{"at":"2026-12-18T12:10:28.145Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"1 action(s) due at 19:30. Deliver each with deliver_cue."}
+{"at":"2026-12-18T12:10:29.471Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:10:29.514Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for lee. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:10:29.519Z","kind":"relay","dinnerId":"eve-tg2","status":"skipped","reason":"reminders stay on the local cards"}
+{"at":"2026-12-18T12:11:26.833Z","kind":"inbound","tool":"preview_change","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T12:11:26.882Z","kind":"tool","tool":"preview_change","dinnerId":"eve-tg2","ok":true,"summary":"Effect: host-choice. Needs the host. Explain the options and their deadlines; the host chooses on the local host console."}
+{"at":"2026-12-18T12:11:28.525Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"3 action(s) due at 19:32. Deliver each with deliver_cue."}
+{"at":"2026-12-18T12:11:30.211Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:11:30.251Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for host. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:11:30.256Z","kind":"relay","dinnerId":"eve-tg2","status":"skipped","reason":"host card"}
+{"at":"2026-12-18T12:11:30.712Z","kind":"inbound","tool":"due_actions","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T12:11:30.718Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"2 action(s) due at 19:32. Deliver each with deliver_cue."}
+{"at":"2026-12-18T12:11:30.869Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:11:30.904Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for alex. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:11:30.914Z","kind":"relay","dinnerId":"eve-tg2","status":"claimed","recipient":"alex","planRevision":2}
+{"at":"2026-12-18T12:11:31.438Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:11:31.540Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for bea. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:11:31.550Z","kind":"relay","dinnerId":"eve-tg2","status":"claimed","recipient":"bea","planRevision":2}
+{"at":"2026-12-18T12:11:31.962Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":true,"reason":"Action card:bea:4:b91538da691b was already delivered.","trigger":"user"}
+{"at":"2026-12-18T12:11:32.359Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":true,"reason":"Action card:alex:4:2dbc899388fb was already delivered.","trigger":"user"}
+{"at":"2026-12-18T12:11:36.902Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T12:11:36.938Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T12:12:19.788Z","kind":"relay","dinnerId":"eve-tg2","status":"accepted","recipient":"bea","planRevision":2}
+{"at":"2026-12-18T12:12:20.395Z","kind":"relay","dinnerId":"eve-tg2","status":"accepted","recipient":"alex","planRevision":2}
+{"at":"2026-12-18T12:12:29.976Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:32."}
+{"at":"2026-12-18T12:13:28.324Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"1 action(s) due at 19:41. Deliver each with deliver_cue."}
+{"at":"2026-12-18T12:13:30.601Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:13:30.635Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for bea. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:13:30.645Z","kind":"relay","dinnerId":"eve-tg2","status":"claimed","recipient":"bea","planRevision":2}
+{"at":"2026-12-18T12:14:12.661Z","kind":"relay","dinnerId":"eve-tg2","status":"accepted","recipient":"bea","planRevision":2}
+{"at":"2026-12-18T12:14:29.393Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:41."}
+{"at":"2026-12-18T12:15:28.863Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:41."}
+{"at":"2026-12-18T12:15:52.954Z","kind":"inbound","tool":"preview_change","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T12:15:52.996Z","kind":"tool","tool":"preview_change","dinnerId":"eve-tg2","ok":true,"summary":"Effect: host-choice. Needs the host. Explain the options and their deadlines; the host chooses on the local host console."}
+{"at":"2026-12-18T12:15:54.203Z","kind":"inbound","tool":"due_actions","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T12:15:54.207Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"1 action(s) due at 19:41. Deliver each with deliver_cue."}
+{"at":"2026-12-18T12:15:55.335Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"user"}
+{"at":"2026-12-18T12:15:55.337Z","kind":"inbound","tool":"deliver_cue","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T12:15:55.374Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for host. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:15:55.378Z","kind":"relay","dinnerId":"eve-tg2","status":"skipped","reason":"host card"}
+{"at":"2026-12-18T12:15:59.177Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T12:15:59.196Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T12:16:31.256Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:41."}
+{"at":"2026-12-18T12:17:28.810Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:41."}
+{"at":"2026-12-18T12:17:58.082Z","kind":"inbound","tool":"read_dinner","allowed":true,"senderSeen":true}
+{"at":"2026-12-18T12:17:58.086Z","kind":"tool","tool":"read_dinner","dinnerId":"eve-tg2","ok":true,"summary":"Current dinner state."}
+{"at":"2026-12-18T12:18:02.552Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T12:18:02.573Z","kind":"outbound","hook":"reply_payload_sending","cancelled":true}
+{"at":"2026-12-18T12:18:30.753Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:41."}
+{"at":"2026-12-18T12:19:29.039Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"3 action(s) due at 19:41. Deliver each with deliver_cue."}
+{"at":"2026-12-18T12:19:30.596Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:19:30.630Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for host. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:19:30.634Z","kind":"relay","dinnerId":"eve-tg2","status":"skipped","reason":"host card"}
+{"at":"2026-12-18T12:19:31.285Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:19:31.345Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for alex. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:19:31.354Z","kind":"relay","dinnerId":"eve-tg2","status":"claimed","recipient":"alex","planRevision":3}
+{"at":"2026-12-18T12:19:31.877Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:19:31.910Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for bea. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:19:31.919Z","kind":"relay","dinnerId":"eve-tg2","status":"claimed","recipient":"bea","planRevision":3}
+{"at":"2026-12-18T12:20:17.591Z","kind":"relay","dinnerId":"eve-tg2","status":"accepted","recipient":"alex","planRevision":3}
+{"at":"2026-12-18T12:20:18.548Z","kind":"relay","dinnerId":"eve-tg2","status":"accepted","recipient":"bea","planRevision":3}
+{"at":"2026-12-18T12:20:28.448Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 19:41."}
+{"at":"2026-12-18T12:21:27.564Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"1 action(s) due at 19:50. Deliver each with deliver_cue."}
+{"at":"2026-12-18T12:21:28.795Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:21:28.830Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for alex. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:21:28.835Z","kind":"relay","dinnerId":"eve-tg2","status":"skipped","reason":"reminders stay on the local cards"}
+{"at":"2026-12-18T12:22:31.335Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"2 action(s) due at 19:55. Deliver each with deliver_cue."}
+{"at":"2026-12-18T12:22:33.227Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:22:33.265Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for bea. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:22:33.272Z","kind":"relay","dinnerId":"eve-tg2","status":"skipped","reason":"reminders stay on the local cards"}
+{"at":"2026-12-18T12:22:33.770Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:22:33.846Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for alex. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:22:33.858Z","kind":"relay","dinnerId":"eve-tg2","status":"skipped","planRevision":3,"reason":"send limit of 7 reached"}
+{"at":"2026-12-18T12:23:29.537Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"1 action(s) due at 20:00. Deliver each with deliver_cue."}
+{"at":"2026-12-18T12:23:30.780Z","kind":"hook","hook":"before_tool_call","tool":"deliver_cue","dinnerId":"eve-tg2","blocked":false,"reason":null,"trigger":"cron"}
+{"at":"2026-12-18T12:23:30.850Z","kind":"tool","tool":"deliver_cue","dinnerId":"eve-tg2","ok":true,"summary":"Local card updated for bea. Not sent on any messaging channel."}
+{"at":"2026-12-18T12:23:30.856Z","kind":"relay","dinnerId":"eve-tg2","status":"skipped","planRevision":3,"reason":"send limit of 7 reached"}
+{"at":"2026-12-18T12:24:31.314Z","kind":"tool","tool":"due_actions","dinnerId":"eve-tg2","ok":true,"summary":"Nothing due at 20:00."}

@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "entries": {
+    "eve-tg2|r2|alex|card:alex:2:f90ff42e3c36": {
+      "key": "eve-tg2|r2|alex|card:alex:2:f90ff42e3c36",
+      "planRevision": 2,
+      "recipient": "alex",
+      "actionId": "card:alex:2:f90ff42e3c36",
+      "text": "Alex, bake Sam's tart at 19:40 instead of 19:25. Dinner stays at 20:00.",
+      "mode": "send",
+      "status": "uncertain",
+      "claimedAt": "2026-12-18T11:47:20.642Z",
+      "settledAt": "2026-12-18T11:48:01.923Z",
+      "detail": "not a Telegram send result (exit 0)"
+    },
+    "eve-tg2|r2|bea|card:bea:2:55ab703b955e": {
+      "key": "eve-tg2|r2|bea|card:bea:2:55ab703b955e",
+      "planRevision": 2,
+      "recipient": "bea",
+      "actionId": "card:bea:2:55ab703b955e",
+      "text": "Bea, bake rolls at 19:25 instead of 19:45. Dinner stays at 20:00.",
+      "mode": "send",
+      "status": "uncertain",
+      "claimedAt": "2026-12-18T11:47:21.067Z",
+      "settledAt": "2026-12-18T11:48:02.807Z",
+      "detail": "not a Telegram send result (exit 0)"
+    },
+    "eve-tg2|r2|alex|card:alex:4:2dbc899388fb": {
+      "key": "eve-tg2|r2|alex|card:alex:4:2dbc899388fb",
+      "planRevision": 2,
+      "recipient": "alex",
+      "actionId": "card:alex:4:2dbc899388fb",
+      "text": "Alex, don't start \"Bake Sam's tart\" yet: it's on hold until the host decides.",
+      "mode": "send",
+      "status": "accepted",
+      "claimedAt": "2026-12-18T12:11:30.907Z",
+      "settledAt": "2026-12-18T12:12:20.387Z"
+    },
+    "eve-tg2|r2|bea|card:bea:4:b91538da691b": {
+      "key": "eve-tg2|r2|bea|card:bea:4:b91538da691b",
+      "planRevision": 2,
+      "recipient": "bea",
+      "actionId": "card:bea:4:b91538da691b",
+      "text": "Bea, don't start \"Gravy-style sauce\" yet: it's on hold until the host decides.",
+      "mode": "send",
+      "status": "accepted",
+      "claimedAt": "2026-12-18T12:11:31.543Z",
+      "settledAt": "2026-12-18T12:12:19.780Z"
+    },
+    "eve-tg2|r2|bea|ask:bea:sauce:none": {
+      "key": "eve-tg2|r2|bea|ask:bea:sauce:none",
+      "planRevision": 2,
+      "recipient": "bea",
+      "actionId": "ask:bea:sauce:none",
+      "text": "Bea, has \"Gravy-style sauce\" started? Reply here: \"started\" or \"not started\".",
+      "mode": "send",
+      "status": "accepted",
+      "claimedAt": "2026-12-18T12:13:30.639Z",
+      "settledAt": "2026-12-18T12:14:12.654Z"
+    },
+    "eve-tg2|r3|alex|card:alex:5:3ef685d07c29": {
+      "key": "eve-tg2|r3|alex|card:alex:5:3ef685d07c29",
+      "planRevision": 3,
+      "recipient": "alex",
+      "actionId": "card:alex:5:3ef685d07c29",
+      "text": "Alex, the hold on \"Bake Sam's tart\" is lifted: start it at 19:50. Dinner moves to 20:10.",
+      "mode": "send",
+      "status": "accepted",
+      "claimedAt": "2026-12-18T12:19:31.348Z",
+      "settledAt": "2026-12-18T12:20:17.584Z"
+    },
+    "eve-tg2|r3|bea|card:bea:5:fec73e1c55df": {
+      "key": "eve-tg2|r3|bea|card:bea:5:fec73e1c55df",
+      "planRevision": 3,
+      "recipient": "bea",
+      "actionId": "card:bea:5:fec73e1c55df",
+      "text": "Bea, the hold on \"Gravy-style sauce\" is lifted: start it at 19:55. Dinner moves to 20:10.",
+      "mode": "send",
+      "status": "accepted",
+      "claimedAt": "2026-12-18T12:19:31.913Z",
+      "settledAt": "2026-12-18T12:20:18.540Z"
+    }
+  }
+}
